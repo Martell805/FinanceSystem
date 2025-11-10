@@ -105,4 +105,10 @@ public class FinanceService {
                     .sum())
         .toList();
   }
+
+  public Category deleteCategory(String categoryName) {
+    var category = getCategory(categoryName);
+    categoryRepository.delete(category);
+    return category;
+  }
 }
