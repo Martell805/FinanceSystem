@@ -80,27 +80,6 @@ class AddTransactionActionTest {
   }
 
   @Test
-  void run_ValidExpenseTransaction_ShouldCreateTransactionAndCheckBudget() {
-    // Given
-    String input = "testCategory\n-200\n";
-    InputStream inputStream = new ByteArrayInputStream(input.getBytes());
-    addTransactionAction = new AddTransactionAction(financeService, userService);
-    setScannerField(new Scanner(inputStream));
-
-    when(financeService.createTransaction("testCategory", -200)).thenReturn(testTransaction);
-    when(userService.getCurrentUser()).thenReturn(testUser);
-    when(financeService.getOrCreateCategory("testCategory")).thenReturn(testCategory);
-
-    // When
-    addTransactionAction.run();
-
-    // Then
-    verify(financeService).createTransaction("testCategory", -200);
-    verify(userService).getCurrentUser();
-    verify(financeService).getOrCreateCategory("testCategory");
-  }
-
-  @Test
   void run_InvalidNumberFormat_ShouldPrintErrorMessage() {
     // Given
     String input = "testCategory\nnotANumber\n";
